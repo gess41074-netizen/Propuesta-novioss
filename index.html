@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Propuesta 1 de Enero 2027</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
   <style>
     :root {
       --bg-1: #070916;
@@ -13,68 +12,184 @@
       --rose: #ff6b9d;
       --text: #f7f4ff;
       --muted: #c8bfe0;
-      --card: rgba(20, 18, 38, 0.78);
+      --card: rgba(20, 18, 38, 0.85);
       --border: rgba(245, 208, 122, 0.35);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       min-height: 100vh;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       color: var(--text);
       background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 70%);
-      overflow-x: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      overflow-x: hidden;
     }
-
-    canvas#fx {
-      position: fixed;
-      inset: 0;
+    .screen {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .floating-hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .heart {
-      position: absolute;
-      bottom: -40px;
-      font-size: 18px;
-      opacity: 0.5;
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.9); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.55; }
-      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
-    }
-
-    .envelope-screen {
-      position: relative;
-      z-index: 5;
+      max-width: 480px;
       text-align: center;
-      max-width: 420px;
-      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
       padding: 28px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
-
     .envelope {
-      width: 210px;
-      height: 140px;
-      margin: 0 auto 24px;
+      width: 170px;
+      height: 115px;
+      margin: 0 auto 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      cursor: pointer;
+    }
+    h1 { font-size: 1.7rem; margin-bottom: 10px; color: var(--gold); }
+    p { color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-main {
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      color: #140b1d;
+    }
+    .card { display: none; text-align: left; }
+    .card.active { display: block; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 208, 122, 0.25);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+    .box strong { display: block; color: var(--gold); font-size: 1.15rem; }
+    .box span { font-size: 0.72rem; color: var(--muted); }
+    .letter {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px dashed rgba(245, 208, 122, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+    .choices {
       position: relative;
-      background: linear-gradient(145deg, #2a1c42, #1
+      min-height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #yesBtn { background: linear-gradient(135deg, #4ade80, var(--gold)); color: #0c1912; }
+    #noBtn { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .result {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 107, 157, 0.18);
+      border: 1px solid rgba(255, 107, 157, 0.45);
+      text-align: center;
+      font-weight: 600;
+    }
+    .result.show { display: block; }
+  </style>
+</head>
+<body>
+  <section class="screen" id="intro">
+    <div class="envelope" id="openSeal">❤️</div>
+    <h1>1 de Enero 2027</h1>
+    <p>Tengo algo especial para ti. Toca el botón para abrir tu sorpresa.</p>
+    <button class="btn btn-main" id="openBtn">Abrir sorpresa</button>
+  </section>
+
+  <main class="screen card" id="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+      <strong style="color:var(--gold);">Feliz Año Nuevo 2027</strong>
+      <button class="btn" id="editBtn" style="padding:7px 14px; font-size:0.85rem; background:rgba(255,255,255,0.12); color:#fff;">Editar</button>
+    </div>
+
+    <div class="countdown">
+      <div class="box"><strong id="d">00</strong><span>Días</span></div>
+      <div class="box"><strong id="h">00</strong><span>Horas</span></div>
+      <div class="box"><strong id="m">00</strong><span>Min</span></div>
+      <div class="box"><strong id="s">00</strong><span>Seg</span></div>
+    </div>
+
+    <div class="letter" id="letter" contenteditable="false">Aunque hoy no nos podamos ver en persona, quería empezar este 2027 contigo desde el primer segundo.
+
+Gracias por cada charla, por las risas y por hacer que los días se sientan distintos.</div>
+
+    <h2 style="text-align:center; margin-bottom:14px;">¿Quieres ser mi novia?</h2>
+    <div class="choices" id="choices">
+      <button class="btn" id="yesBtn">Sí, obvio ❤️</button>
+      <button class="btn" id="noBtn">No</button>
+    </div>
+    <div class="result" id="result">¡Sabía que dirías que sí! ✨ Feliz 2027 juntos.</div>
+  </main>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const card = document.getElementById("card");
+    const openFn = () => { intro.style.display = "none"; card.classList.add("active"); };
+    document.getElementById("openSeal").onclick = openFn;
+    document.getElementById("openBtn").onclick = openFn;
+
+    const editBtn = document.getElementById("editBtn");
+    const letter = document.getElementById("letter");
+    let editing = false;
+    editBtn.onclick = () => {
+      editing = !editing;
+      letter.contentEditable = String(editing);
+      editBtn.textContent = editing ? "Guardar" : "Editar";
+      if (editing) letter.focus();
+    };
+
+    const target = new Date("2027-01-01T00:00:00").getTime();
+    const tick = () => {
+      const diff = Math.max(0, target - Date.now());
+      d.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      h.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      m.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      s.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    };
+    tick();
+    setInterval(tick, 1000);
+
+    const noBtn = document.getElementById("noBtn");
+    const choices = document.getElementById("choices");
+    const phrases = ["¿Segura?", "Inténtalo otra vez", "Ese no vale", "Piénsalo bien"];
+    let i = 0;
+    const dodge = (e) => {
+      if (e) e.preventDefault();
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * Math.max(20, choices.clientWidth - 95) + "px";
+      noBtn.style.top = Math.random() * Math.max(15, choices.clientHeight - 45) + "px";
+      noBtn.textContent = phrases[i++ % phrases.length];
+    };
+    noBtn.onpointerenter = dodge;
+    noBtn.onclick = dodge;
+
+    document.getElementById("yesBtn").onclick = () => {
+      document.getElementById("result").classList.add("show");
+    };
+  </script>
+</body>
+</html>
