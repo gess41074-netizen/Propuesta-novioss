@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propuesta 1 de Enero 2027</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <style>
+    :root {
+      --bg-1: #070916;
+      --bg-2: #17102a;
+      --gold: #f5d07a;
+      --rose: #ff6b9d;
+      --text: #f7f4ff;
+      --muted: #c8bfe0;
+      --card: rgba(20, 18, 38, 0.78);
+      --border: rgba(245, 208, 122, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 70%);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.5;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+    }
+
+    .envelope-screen {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 20px;
+    }
+
+    .envelope {
+      width: 210px;
+      height: 140px;
+      margin: 0 auto 24px;
+      position: relative;
+      background: linear-gradient(145deg, #2a1c42, #1
