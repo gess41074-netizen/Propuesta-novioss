@@ -12,7 +12,7 @@
       --rose: #ff6b9d;
       --text: #f7f4ff;
       --muted: #c8bfe0;
-      --card: rgba(20, 18, 38, 0.85);
+      --card: rgba(20, 18, 38, 0.88);
       --border: rgba(245, 208, 122, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +29,7 @@
     }
     .screen {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       text-align: center;
       background: var(--card);
       border: 1px solid var(--border);
@@ -49,7 +49,7 @@
       cursor: pointer;
     }
     h1 { font-size: 1.7rem; margin-bottom: 10px; color: var(--gold); }
-    p { color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+    p { color: var(--muted); line-height: 1.65; margin-bottom: 18px; }
     .btn {
       border: none;
       border-radius: 999px;
@@ -80,17 +80,37 @@
     .box strong { display: block; color: var(--gold); font-size: 1.15rem; }
     .box span { font-size: 0.72rem; color: var(--muted); }
     .letter {
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       border: 1px dashed rgba(245, 208, 122, 0.35);
       border-radius: 16px;
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 18px;
       white-space: pre-line;
-      line-height: 1.6;
+      line-height: 1.75;
+      font-size: 0.98rem;
+    }
+    .letter[contenteditable="true"] {
+      border-style: solid;
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+      outline: none;
+    }
+    .promises {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .promise-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--rose);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--text);
     }
     .choices {
       position: relative;
-      min-height: 110px;
+      min-height: 115px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -102,12 +122,13 @@
     .result {
       display: none;
       margin-top: 16px;
-      padding: 14px;
+      padding: 16px;
       border-radius: 14px;
       background: rgba(255, 107, 157, 0.18);
       border: 1px solid rgba(255, 107, 157, 0.45);
       text-align: center;
       font-weight: 600;
+      line-height: 1.55;
     }
     .result.show { display: block; }
   </style>
@@ -116,8 +137,8 @@
   <section class="screen" id="intro">
     <div class="envelope" id="openSeal">❤️</div>
     <h1>1 de Enero 2027</h1>
-    <p>Tengo algo especial para ti. Toca el botón para abrir tu sorpresa.</p>
-    <button class="btn btn-main" id="openBtn">Abrir sorpresa</button>
+    <p>No es solo un mensaje rápido por chat. Quise armar este espacio para decirte todo lo que siento al empezar el año.</p>
+    <button class="btn btn-main" id="openBtn">Abrir carta completa</button>
   </section>
 
   <main class="screen card" id="card">
@@ -133,16 +154,24 @@
       <div class="box"><strong id="s">00</strong><span>Seg</span></div>
     </div>
 
-    <div class="letter" id="letter" contenteditable="false">Aunque hoy no nos podamos ver en persona, quería empezar este 2027 contigo desde el primer segundo.
+    <div class="letter" id="letter" contenteditable="false">Aunque hoy no nos podamos ver en persona para abrazarnos como me gustaría, quería que este 2027 empezara contigo desde el primer segundo.
 
-Gracias por cada charla, por las risas y por hacer que los días se sientan distintos.</div>
+Gracias por cada charla, por las risas inesperadas, por la paciencia y por hacer que incluso los días normales se sientan distintos cuando apareces. A veces la distancia o la pantalla complican las cosas, pero lo que siento por ti no se queda en un simple momento.
+
+Me encantaría que este año nuevo sea de crecimiento, de metas cumplidas y, sobre todo, de construir recuerdos reales juntos. Cuando nos volvamos a ver, te prometo celebrar esto como se merece.</div>
+
+    <div class="promises">
+      <div class="promise-item">✨ Escucharte siempre y estar presente, incluso en los días pesados.</div>
+      <div class="promise-item">💬 Cuidar lo nuestro con respeto, sinceridad y cero juegos.</div>
+      <div class="promise-item">❤️ Hacer que el reencuentro valga cada segundo de espera.</div>
+    </div>
 
     <h2 style="text-align:center; margin-bottom:14px;">¿Quieres ser mi novia?</h2>
     <div class="choices" id="choices">
       <button class="btn" id="yesBtn">Sí, obvio ❤️</button>
       <button class="btn" id="noBtn">No</button>
     </div>
-    <div class="result" id="result">¡Sabía que dirías que sí! ✨ Feliz 2027 juntos.</div>
+    <div class="result" id="result">¡Sabía que dirías que sí! ✨ Feliz 2027 juntos. Tómale captura y mándamela por el chat.</div>
   </main>
 
   <script>
@@ -175,7 +204,7 @@ Gracias por cada charla, por las risas y por hacer que los días se sientan dist
 
     const noBtn = document.getElementById("noBtn");
     const choices = document.getElementById("choices");
-    const phrases = ["¿Segura?", "Inténtalo otra vez", "Ese no vale", "Piénsalo bien"];
+    const phrases = ["¿Segura?", "Inténtalo otra vez", "Ese no vale", "Piénsalo bien", "Solo vale el Sí"];
     let i = 0;
     const dodge = (e) => {
       if (e) e.preventDefault();
